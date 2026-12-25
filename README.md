@@ -42,7 +42,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,420** for one sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,450** for one hand-wired sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -54,13 +54,14 @@ About **₹2,420** for one sensor, before delivery. Prices were on Indian shops'
 | Resistors 1 kΩ and 100 kΩ | 4 (est.) |
 | Electrolytic capacitor 100 µF, 10 V or more, about 5 × 11 mm | 5 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Wall screws with plugs: two 4 mm with a pan head, two 3.5 mm countersunk | 30 (est.) |
 | About 70 g of PETG or ASA filament | 80 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, epoxy | 100 (est.) |
 
 ## Printing
 
 > [!IMPORTANT]
-> **Do not use print files from before 25 December 2026, 23:00 India time.** The old pack shell had no holes for the cover's screws, and its catch was weak. Print the case, pack shell and pack cover from this version.
+> **Do not use print files from before 25 December 2026, 23:05 India time.** The old pack shell had no proper holes for the cover's screws, its catch was weak, and the case had only two wall screws. Print the case, pack shell and pack cover from this version.
 
 > [!TIP]
 > **Print `hole_gauge_print_first.stl` first.** Sellers do not agree on the size of the motion module's dome. Find the hole that it slides through without force. If that is not 12.5 mm, set `dome_hole` in [`lid.part.txt`](hardware/source/lid.part.txt) or widen the lid's hole with a file.
@@ -96,6 +97,43 @@ The 1 kΩ and the capacitor keep the radio's bursts of current away from the mod
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It adds one thing that the hand wiring does not have: a transistor that is meant to protect the XIAO if the battery is connected the wrong way round. The two small capacitors at the radio are new too.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+| File in [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| [`motion_sensor.kicad_pro`](hardware/pcb/motion_sensor.kicad_pro) | Opening and changing the board in KiCad 9 |
+| [`motion_sensor_gerbers.zip`](hardware/pcb/fabrication/motion_sensor_gerbers.zip) | The board maker |
+| [`motion_sensor_parts_list.csv`](hardware/pcb/fabrication/motion_sensor_parts_list.csv), [`motion_sensor_placement.csv`](hardware/pcb/fabrication/motion_sensor_placement.csv) | Buying and fitting the parts. The shop's part numbers are left empty for you to choose |
+| [`motion_sensor_schematic.pdf`](hardware/pcb/fabrication/motion_sensor_schematic.pdf), [`motion_sensor_assembly_drawing.pdf`](hardware/pcb/fabrication/motion_sensor_assembly_drawing.pdf) | Reviewing and building it |
+
+**To order,** choose 2 layers, 1.6 mm thick and a lead-free finish. The board is 64.8 × 29 mm. You also need a battery plug with wires (JST PH, 2 pins), a plug for the motion module (JST XH, 3 pins) and three M2 × 5 mm screws. We have no price for the board yet.
+
+> [!NOTE]
+> Measure your radio kit before you order. The height of the LoRa board's sockets (8.5 mm assumed), the thickness of both radio boards (1.2 mm) and the length of their pins are our estimates.
+
+| Plug | What goes in |
+|---|---|
+| J1 BATTERY | The two wires from the case's spring contacts, plus at `+` |
+| J2 MOTION | The motion module on about 8 cm of wire: its supply pin at `V+`, its output at `OUT`, its ground at `G` |
+
+**To build it**
+
+1. Solder the small parts first, then the capacitor C3 with its plus at `+`, then the two sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus. Check that the wires touch nothing else. Solder its 14 pins and the two wires, and cut them to 2 mm or less under the board.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program. Then unplug the USB cable, check the battery's polarity with a meter, and plug in the battery.
+6. Fix the empty case to the wall with its four screws, and then screw the board onto its three posts. **Use no screw longer than M2 × 5,** because a longer one can come through the floor.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -118,7 +156,7 @@ First load the firmware and try everything on the table.
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Push the motion module into the tube behind the lid, until its dome stands out about 5 mm. Touch only its sides. Fix it with a small drop of hot glue in one of the tube's two gaps, and keep glue off the dome.
-3. Solder everything as in the wiring diagram, with about 8 cm of wire to the module, so that the lid can come off. Insulate every joint. Shorten or bend the module's pins if they touch the floor.
+3. Solder everything as in the wiring diagram, with about 8 cm of wire to the module, so that the lid can come off. Insulate every joint. Cut the module's pins to about 3 mm.
 4. Stick in the radio at the other end. Keep its antenna flat along the end wall beside it, as far from the motion module as it goes, and away from the battery. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
@@ -129,7 +167,7 @@ First load the firmware and try everything on the table.
 The dome looks straight out of the lid. Sellers state a range of 3 to 5 m and a cone of about 100°. Nobody has measured that on this sensor yet.
 
 1. Choose a wall that people walk across, not straight toward, because it notices movement across its view best. About 2 m high is a good start.
-2. Fix the case with two screws through the floor behind the pack (4.5 mm holes, 32 mm apart), or with strong mounting tape. Hang it on a wall only. On a ceiling the catch alone would carry the battery pack, and it is not made for that.
+2. Fix the case with **all four screws**, with the lid off and before the circuit board goes in: two 4 mm pan head screws behind the pack (32 mm apart), and two 3.5 mm countersunk screws at the ends of the electronics bay (71.6 mm apart). With only the two behind the pack, a pull at the lid can crack the floor. Hang it on a wall only. On a ceiling the catch alone would carry the battery pack, and it is not made for that.
 3. Put the pack in, and leave the room for a minute while the module settles.
 4. Walk through, wait until the receiver's page says that motion is over, and try the edges of the room.
 
@@ -213,11 +251,11 @@ The sensor sees nothing while the pack is out or in the first minute after, and 
 
 ## To make this a product
 
-**Untested so far:** the print and its snap fit, the strength of the catch (only simulated, on the shared case that this one uses), the wiring, the radio range, the battery life, how far and how wide it sees, how it does on hot days, how often it gives false signals, whether the pause after each report is long enough, and years of use.
+**Untested so far:** the print and its snap fit, the strength of the catch (only simulated, on the shared case that this one uses), the wiring, the circuit board, the radio range, the battery life, how far and how wide it sees, how it does on hot days, how often it gives false signals, whether the pause after each report is long enough, and years of use.
 
 **What to improve**
 
-- One small circuit board with the radio module, the charger and the motion part, in place of three boards and loose parts.
+- One circuit board with its own certified radio module, the charger and the motion part. Today's [board](#circuit-board) still carries two bought radio boards.
 - A better motion part with a stated current and view. Panasonic's PaPIRs EKMB series is made for battery devices, draws 0.001 to 0.006 mA while it waits, and costs several times as much.
 - A lens chosen for the room: wide for a corner, a long narrow view for a corridor, or one that looks over pets.
 - Measure the sleep current first, since it decides the battery life. Waking on the module's signal, in place of looking every second, saves some more.
@@ -244,6 +282,7 @@ The sensor sees nothing while the pack is out or in the first minute after, and 
 | [`firmware/motion_sensor`](firmware/motion_sensor) | The program. `motion_watch.h` watches the module, and can be used as it is with other motion modules that have a 3.3 V on/off output, if they keep it on for more than a second. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, and `board.py`, the short description it was made from |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
