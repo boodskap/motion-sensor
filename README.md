@@ -249,6 +249,12 @@ The sensor sees nothing while the pack is out or in the first minute after, and 
 - **Privacy.** Motion says when people are at home and awake. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them. Tell the people who live with it, and do not use it to watch somebody in secret or in a bathroom.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the motion sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 160 x 135 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** the print and its snap fit, the strength of the catch (only simulated, on the shared case that this one uses), the wiring, the circuit board, the radio range, the battery life, how far and how wide it sees, how it does on hot days, how often it gives false signals, whether the pause after each report is long enough, and years of use.
@@ -285,6 +291,7 @@ The sensor sees nothing while the pack is out or in the first minute after, and 
 | [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, and `board.py`, the short description it was made from |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
