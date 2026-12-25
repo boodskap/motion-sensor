@@ -32,6 +32,14 @@ flowchart LR
 > [!CAUTION]
 > This is a convenience, not a burglar alarm, and it must not be relied on to notice an intruder or a person in need of help. It can miss somebody, a message can be late or lost, and no message does not mean that all is well.
 
+## How it fits together
+
+![Cutaway of the motion sensor on a wall, with the module looking out through the lid](docs/images/cutaway.png)
+
+![Exploded view of the motion sensor with every printed part, battery and board named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the wires, antenna, spring contacts, screws and small electronic parts are left out. The cutaway leaves out the charger board too.
+
 ## Parts and cost
 
 About **₹2,420** for one sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.

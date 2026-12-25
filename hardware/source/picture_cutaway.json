@@ -1,0 +1,82 @@
+{
+ "model": "on_wall.json",
+ "out": "docs/images",
+ "hide": [
+  "sensor.gauge"
+ ],
+ "looks": {
+  "sensor.pack": "blue",
+  "sensor.cover": "blue",
+  "sensor.cell": "lipo",
+  "sensor.charger": "board",
+  "sensor.radio": "xiao_radio",
+  "sensor.pir": "#f7f7f4"
+ },
+ "cutaway": {
+  "cut": [
+   "sensor.case",
+   "sensor.lid",
+   "sensor.pack",
+   "sensor.cover"
+  ],
+  "hide": [
+   "sensor.charger"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -14,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   -0.3,
+   0.32
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     110,
+     6,
+     116
+    ],
+    "at": [
+     2,
+     3.1,
+     36
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "sensor.pir": [
+    "Motion module",
+    "sees warmth that moves"
+   ],
+   "sensor.lid": [
+    "Printed lid",
+    "a tube holds the module"
+   ],
+   "sensor.radio": [
+    "XIAO + LoRa radio",
+    "sends the message"
+   ],
+   "sensor.cell": [
+    "LiPo battery",
+    "charges by USB-C"
+   ],
+   "sensor.pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ],
+   "sensor.case": [
+    "Printed case",
+    "screwed or taped on"
+   ],
+   "wall": [
+    "Wall",
+    "hang it about 2 m up"
+   ]
+  }
+ }
+}

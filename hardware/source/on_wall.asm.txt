@@ -1,0 +1,7 @@
+partdown 3
+assembly "Motion sensor on a wall" {
+  // The sensor as it hangs: its back toward +Y, the dome looking to -Y. Only for the README's pictures
+  use sensor = assembly("main.asm")
+  frame wall_at = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  joint hung = fixed(wall_at, sensor.case.home, same_way: true)
+}

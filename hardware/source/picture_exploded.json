@@ -1,0 +1,95 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "hide": [
+  "gauge"
+ ],
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "pir": "#f7f7f4"
+ },
+ "exploded": {
+  "view": [
+   0.5,
+   -0.93,
+   0.62
+  ],
+  "rows": [
+   [
+    "pack",
+    "lid"
+   ],
+   [
+    "cell",
+    "charger",
+    "pir"
+   ],
+   [
+    "cover",
+    "radio"
+   ],
+   "case"
+  ],
+  "labels": {
+   "pack": [
+    "Battery pack shell",
+    "printed"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh, protected"
+   ],
+   "charger": [
+    "USB-C charger board",
+    "TP4056, with protection"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pir": [
+    "Motion module",
+    "AM312"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ]
+  },
+  "gap": 9,
+  "shift": {
+   "pack": [
+    0,
+    -24,
+    0
+   ],
+   "cell": [
+    0,
+    -24,
+    0
+   ],
+   "charger": [
+    0,
+    -24,
+    0
+   ],
+   "cover": [
+    0,
+    -24,
+    0
+   ]
+  }
+ }
+}
