@@ -1,0 +1,31 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  // rough: sellers call the module 12 mm across but do not draw its dome. Print the gauge, and set the hole that fits.
+  param dome_hole = 12.5 mm in 9..16 mm "Hole for the motion module"
+  let room = case.room
+  let width = room + 2.6 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+
+  // Tube behind the lid that keeps the module straight, open at the sides for the wires and a drop of glue
+  let dome_at = [-14 mm, 41.2 mm + room / 2]
+  sketch tube_plan on xy(15.6 mm) { tube = circle(d: dome_hole + 3.6 mm, center: dome_at) }
+  tube = extrude(tube_plan, 6.4 mm)
+  sketch gap_plan on xy(15.6 mm) { gap = rect(dome_hole + 8 mm, 4 mm, center: dome_at) }
+  glue_gap = cut(gap_plan, depth: 4 mm, from: -4 mm)
+  // Way out for the dome
+  dome_opening = hole(plate.top, at: [dome_at], d: dome_hole)
+  dome_rim = chamfer(edges(dome_opening, plate.top), 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Prints with its outer face down, so that the tube needs no supports
+  frame print_bed = place(plate.top, at: [0, 50 mm])
+}
