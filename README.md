@@ -6,7 +6,7 @@ A battery motion sensor for a room, hall or staircase that you can print and bui
 |---|---|
 | ![The sensor with its white dome beside the battery pack](docs/images/motion_sensor.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 75 × 24 mm, and the dome stands out about 5 mm more.
+The case is 84 × 75 × 24 mm, and the dome stands out about 5 mm more.
 
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -58,6 +58,9 @@ About **₹2,420** for one sensor, before delivery. Prices were on Indian shops'
 | Wire, heat-shrink tube, foam and mounting tape, epoxy | 100 (est.) |
 
 ## Printing
+
+> [!IMPORTANT]
+> **Do not use print files from before 25 December 2026, 23:00 India time.** The old pack shell had no holes for the cover's screws, and its catch was weak. Print the case, pack shell and pack cover from this version.
 
 > [!TIP]
 > **Print `hole_gauge_print_first.stl` first.** Sellers do not agree on the size of the motion module's dome. Find the hole that it slides through without force. If that is not 12.5 mm, set `dome_hole` in [`lid.part.txt`](hardware/source/lid.part.txt) or widen the lid's hole with a file.
@@ -126,7 +129,7 @@ First load the firmware and try everything on the table.
 The dome looks straight out of the lid. Sellers state a range of 3 to 5 m and a cone of about 100°. Nobody has measured that on this sensor yet.
 
 1. Choose a wall that people walk across, not straight toward, because it notices movement across its view best. About 2 m high is a good start.
-2. Fix the case with two screws through the floor behind the pack (4.5 mm holes, 32 mm apart), or with strong mounting tape.
+2. Fix the case with two screws through the floor behind the pack (4.5 mm holes, 32 mm apart), or with strong mounting tape. Hang it on a wall only. On a ceiling the catch alone would carry the battery pack, and it is not made for that.
 3. Put the pack in, and leave the room for a minute while the module settles.
 4. Walk through, wait until the receiver's page says that motion is over, and try the edges of the room.
 
@@ -210,7 +213,7 @@ The sensor sees nothing while the pack is out or in the first minute after, and 
 
 ## To make this a product
 
-**Untested so far:** the print and its snap fit, the wiring, the radio range, the battery life, how far and how wide it sees, how it does on hot days, how often it gives false signals, whether the pause after each report is long enough, and years of use.
+**Untested so far:** the print and its snap fit, the strength of the catch (only simulated, on the shared case that this one uses), the wiring, the radio range, the battery life, how far and how wide it sees, how it does on hot days, how often it gives false signals, whether the pause after each report is long enough, and years of use.
 
 **What to improve**
 
