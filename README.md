@@ -116,7 +116,7 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 | [`motion_sensor_schematic.pdf`](hardware/pcb/fabrication/motion_sensor_schematic.pdf), [`motion_sensor_assembly_drawing.pdf`](hardware/pcb/fabrication/motion_sensor_assembly_drawing.pdf) | Reviewing and building it |
 
 > [!CAUTION]
-> Do not order from board files downloaded before 26 December 2026, 11:30 India time. They had the plus sign of the capacitor C3 printed at its minus pin, and this kind of capacitor can burst when it is fitted backwards. If you have such a board, C3's plus goes to the square pad.
+> Do not order from board files downloaded before 26 December 2026, 11:10 India time. They had the plus sign of the capacitor C3 printed at its minus pin, and this kind of capacitor can burst when it is fitted backwards. If you have such a board, C3's plus goes to the square pad.
 
 **To order,** choose 2 layers, 1.6 mm thick and a lead-free finish. The board is 64.8 × 29 mm. You also need a battery plug with wires (JST PH, 2 pins), a plug for the motion module (JST XH, 3 pins) and three M2 × 5 mm screws. We have no price for the board yet.
 
