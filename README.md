@@ -8,6 +8,10 @@ A battery motion sensor for a room, hall or staircase that you can print and bui
 
 The case is 84 × 75 × 24 mm, and the dome stands out about 5 mm more.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -101,9 +105,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#motion-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It adds one thing that the hand wiring does not have: a transistor that is meant to protect the XIAO if the battery is connected the wrong way round. The two small capacitors at the radio are new too.
 
